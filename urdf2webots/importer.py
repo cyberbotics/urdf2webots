@@ -60,7 +60,7 @@ def mkdirSafe(directory):
 
 def convertUrdfFile(input=None, output=None, robotName=None, normal=False, boxCollision=False,
                     toolSlot=None, initTranslation='0 0 0', initRotation='0 0 1 0',
-                    initPos=None, linkToDef=False, jointToDef=False, relativePathPrefix=None, targetVersion='R2025a'):
+                    initPos=None, linkToDef=False, jointToDef=False, relativePathPrefix=None, targetVersion='R2027a'):
     """Convert a URDF file into a Webots PROTO file or Robot node string."""
     urdfContent = None
     if not input:
