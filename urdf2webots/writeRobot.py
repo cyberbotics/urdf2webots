@@ -13,7 +13,7 @@ initPos = None
 linkToDef = False
 jointToDef = False
 indexSolid = 0
-targetVersion = 'R2025a'
+targetVersion = 'R2027a'
 
 
 class RGB():
