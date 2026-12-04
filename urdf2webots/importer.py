@@ -327,7 +327,8 @@ if __name__ == '__main__':
                         help='If set and --input not specified, relative paths in your URDF file will be treated relatively '
                         'to it rather than relatively to the current directory from which the script is called.')
     parser.add_argument('--target', dest='targetVersion', default='R2027a',
-                        choices=['R2027a', 'R2025a', 'R2023b', 'R2023a', 'R2022b', 'R2022a', 'R2021b', 'R2021a', 'R2020b', 'R2020a'],
+                        choices=['R2027a', 'R2025a', 'R2023b', 'R2023a', 'R2022b', 'R2022a', 'R2021b', 'R2021a', 'R2020b',
+                                 'R2020a'],
                         help='Sets the Webots version the PROTO will target (will adapt which nodes will be used).')
 
     args = parser.parse_args()
