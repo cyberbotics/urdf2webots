@@ -1,0 +1,94 @@
+#VRML_SIM R2027a utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+# This is a proto file for Webots for the RobotWithNamedMaterials
+# Extracted from: root://tests/sources/RobotWithNamedMaterials.urdf
+
+PROTO RobotWithNamedMaterials [
+  field  SFVec3f     translation     0 0 0
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "RobotWithNamedMaterials"  # Is `Robot.name`.
+  field  SFString    controller      "void"                     # Is `Robot.controller`.
+  field  MFString    controllerArgs  []                         # Is `Robot.controllerArgs`.
+  field  SFString    customData      ""                         # Is `Robot.customData`.
+  field  SFBool      supervisor      FALSE                      # Is `Robot.supervisor`.
+  field  SFBool      synchronization TRUE                       # Is `Robot.synchronization`.
+  field  SFBool      selfCollision   FALSE                      # Is `Robot.selfCollision`.
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+      Shape {
+        appearance DEF blue PBRAppearance {
+          baseColor 0.000000 0.000000 1.000000
+          roughness 1.000000
+          metalness 0
+        }
+        geometry Box {
+           size 0.200000 0.200000 0.100000
+        }
+      }
+      Solid {
+        translation 0.000000 0.000000 0.050000
+        children [
+          Pose {
+            translation 0.000000 0.000000 0.200000
+            children [
+              Shape {
+                appearance USE blue
+                geometry Cylinder {
+                  radius 0.05
+                  height 0.4
+                }
+              }
+            ]
+          }
+          Solid {
+            translation 0.000000 0.000000 0.400000
+            children [
+              Shape {
+                appearance DEF orange PBRAppearance {
+                  baseColor 1.000000 0.500000 0.000000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry Sphere {
+                  radius 0.05
+                }
+              }
+            ]
+            name "link_2"
+            physics Physics {
+              density -1
+              mass 1.000000
+              centerOfMass [ 0.000000 0.000000 0.000000 ]
+              inertiaMatrix [
+                1.000000e-02 1.000000e-02 1.000000e-02
+                0.000000e+00 0.000000e+00 0.000000e+00
+              ]
+            }
+          }
+        ]
+        name "link_1"
+        physics Physics {
+          density -1
+          mass 1.000000
+          centerOfMass [ 0.000000 0.000000 0.000000 ]
+          inertiaMatrix [
+            1.000000e-02 1.000000e-02 1.000000e-02
+            0.000000e+00 0.000000e+00 0.000000e+00
+          ]
+        }
+      }
+    ]
+    name IS name
+  }
+}

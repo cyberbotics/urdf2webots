@@ -130,9 +130,9 @@ class Material():
         if hasElement(node, 'color'):
             colorElement = node.getElementsByTagName('color')[0]
             colors = colorElement.getAttribute('rgba').split()
-            self.diffuse.r = float(colors[0])
-            self.diffuse.g = float(colors[1])
-            self.diffuse.b = float(colors[2])
+            self.diffuse.red = float(colors[0])
+            self.diffuse.green = float(colors[1])
+            self.diffuse.blue = float(colors[2])
             self.diffuse.alpha = float(colors[3])
         if node.hasAttribute('name'):
             self.name = node.getAttribute('name')

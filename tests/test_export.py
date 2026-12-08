@@ -59,6 +59,12 @@ modelPathsProto = [
         'output': os.path.join(resultDirectory, 'RobotWithLocalMeshes.proto'),
         'expected': [os.path.join(expectedDirectory, 'RobotWithLocalMeshes.proto')],
         'arguments': ''
+    },
+    {
+        'input': os.path.join(sourceDirectory, 'RobotWithNamedMaterials.urdf'),
+        'output': os.path.join(resultDirectory, 'RobotWithNamedMaterials.proto'),
+        'expected': [os.path.join(expectedDirectory, 'RobotWithNamedMaterials.proto')],
+        'arguments': ''
     }
 ]
 

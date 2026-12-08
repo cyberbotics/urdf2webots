@@ -28,7 +28,6 @@ PROTO HumanR2022a [
     children [
       Shape {
         appearance DEF mat_pelvis_visual PBRAppearance {
-          baseColor 0.500000 0.500000 0.500000
           roughness 1.000000
           metalness 0
         }
@@ -58,7 +57,6 @@ PROTO HumanR2022a [
           children [
             Shape {
               appearance DEF mat_femur_l_visual PBRAppearance {
-                baseColor 0.500000 0.500000 0.500000
                 roughness 1.000000
                 metalness 0
               }
@@ -88,7 +86,6 @@ PROTO HumanR2022a [
                 children [
                   Shape {
                     appearance DEF mat_tibia_l_visual PBRAppearance {
-                      baseColor 0.500000 0.500000 0.500000
                       roughness 1.000000
                       metalness 0
                     }
@@ -118,7 +115,6 @@ PROTO HumanR2022a [
                       children [
                         Shape {
                           appearance DEF mat_talus_l_visual PBRAppearance {
-                            baseColor 0.500000 0.500000 0.500000
                             roughness 1.000000
                             metalness 0
                           }
@@ -148,7 +144,6 @@ PROTO HumanR2022a [
                             children [
                               Shape {
                                 appearance DEF mat_calcn_l_visual PBRAppearance {
-                                  baseColor 0.500000 0.500000 0.500000
                                   roughness 1.000000
                                   metalness 0
                                 }
@@ -178,7 +173,6 @@ PROTO HumanR2022a [
                                   children [
                                     Shape {
                                       appearance DEF mat_toes_l_visual PBRAppearance {
-                                        baseColor 0.500000 0.500000 0.500000
                                         roughness 1.000000
                                         metalness 0
                                       }
@@ -287,7 +281,6 @@ PROTO HumanR2022a [
           children [
             Shape {
               appearance DEF mat_femur_r_visual PBRAppearance {
-                baseColor 0.500000 0.500000 0.500000
                 roughness 1.000000
                 metalness 0
               }
@@ -317,7 +310,6 @@ PROTO HumanR2022a [
                 children [
                   Shape {
                     appearance DEF mat_tibia_r_visual PBRAppearance {
-                      baseColor 0.500000 0.500000 0.500000
                       roughness 1.000000
                       metalness 0
                     }
@@ -347,7 +339,6 @@ PROTO HumanR2022a [
                       children [
                         Shape {
                           appearance DEF mat_talus_r_visual PBRAppearance {
-                            baseColor 0.500000 0.500000 0.500000
                             roughness 1.000000
                             metalness 0
                           }
@@ -380,7 +371,6 @@ PROTO HumanR2022a [
                                 children [
                                   Shape {
                                     appearance DEF mat_calcn_r_visual PBRAppearance {
-                                      baseColor 0.500000 0.500000 0.500000
                                       roughness 1.000000
                                       metalness 0
                                     }
@@ -413,7 +403,6 @@ PROTO HumanR2022a [
                                   children [
                                     Shape {
                                       appearance DEF mat_toes_r_visual PBRAppearance {
-                                        baseColor 0.500000 0.500000 0.500000
                                         roughness 1.000000
                                         metalness 0
                                       }
@@ -523,7 +512,6 @@ PROTO HumanR2022a [
           children [
             Shape {
               appearance DEF mat_torso_visual PBRAppearance {
-                baseColor 0.500000 0.500000 0.500000
                 roughness 1.000000
                 metalness 0
               }
@@ -553,7 +541,6 @@ PROTO HumanR2022a [
                 children [
                   Shape {
                     appearance DEF mat_humerus_l_visual PBRAppearance {
-                      baseColor 0.500000 0.500000 0.500000
                       roughness 1.000000
                       metalness 0
                     }
@@ -583,7 +570,6 @@ PROTO HumanR2022a [
                       children [
                         Shape {
                           appearance DEF mat_ulna_l_visual PBRAppearance {
-                            baseColor 0.500000 0.500000 0.500000
                             roughness 1.000000
                             metalness 0
                           }
@@ -613,7 +599,6 @@ PROTO HumanR2022a [
                             children [
                               Shape {
                                 appearance DEF mat_radius_l_visual PBRAppearance {
-                                  baseColor 0.500000 0.500000 0.500000
                                   roughness 1.000000
                                   metalness 0
                                 }
@@ -643,7 +628,6 @@ PROTO HumanR2022a [
                                   children [
                                     Shape {
                                       appearance DEF mat_hand_l_visual PBRAppearance {
-                                        baseColor 0.500000 0.500000 0.500000
                                         roughness 1.000000
                                         metalness 0
                                       }
@@ -737,7 +721,6 @@ PROTO HumanR2022a [
                 children [
                   Shape {
                     appearance DEF mat_humerus_r_visual PBRAppearance {
-                      baseColor 0.500000 0.500000 0.500000
                       roughness 1.000000
                       metalness 0
                     }
@@ -767,7 +750,6 @@ PROTO HumanR2022a [
                       children [
                         Shape {
                           appearance DEF mat_ulna_r_visual PBRAppearance {
-                            baseColor 0.500000 0.500000 0.500000
                             roughness 1.000000
                             metalness 0
                           }
@@ -797,7 +779,6 @@ PROTO HumanR2022a [
                             children [
                               Shape {
                                 appearance DEF mat_radius_r_visual PBRAppearance {
-                                  baseColor 0.500000 0.500000 0.500000
                                   roughness 1.000000
                                   metalness 0
                                 }
@@ -827,7 +808,6 @@ PROTO HumanR2022a [
                                   children [
                                     Shape {
                                       appearance DEF mat_hand_r_visual PBRAppearance {
-                                        baseColor 0.500000 0.500000 0.500000
                                         roughness 1.000000
                                         metalness 0
                                       }
