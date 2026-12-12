@@ -13,6 +13,7 @@ except ImportError as e:
 
 from urdf2webots.gazebo_materials import materials
 from urdf2webots.math_utils import convertRPYtoEulerAxis, rotateVector, combineRotations, combineTranslations
+from urdf2webots.writeRobot import computeDefName
 
 
 # to pass from external
@@ -95,6 +96,32 @@ class Geometry():
         self.cadShape = CadShape()
         self.name = None
         self.defName = None
+
+    def with_mesh(self, filename, as_cad_shape=False):
+        """Reuse a geometry only when its mesh URL, node type and winding agree."""
+        attribute = 'cadShape' if as_cad_shape else 'mesh'
+        mesh = getattr(self, attribute)
+        mesh.url = '"' + filename + '"'
+        basename = os.path.splitext(os.path.basename(filename))[0]
+        if as_cad_shape:
+            basename += '_visual'
+        if not mesh.ccw:
+            basename += '_cw'
+        self.name = computeDefName(basename)
+        return self.reference.setdefault((filename, as_cad_shape, mesh.ccw), self)
+
+    @classmethod
+    def assign_mesh_names(cls, reserved):
+        """Reserve mesh DEF names after material, link and joint names are known."""
+        preferred = {geometry.name for geometry in cls.reference.values()}
+        for geometry in cls.reference.values():
+            basename = geometry.name
+            if basename in reserved:
+                index = 2
+                while f'{basename}_{index}' in reserved or f'{basename}_{index}' in preferred:
+                    index += 1
+                geometry.name = f'{basename}_{index}'
+            reserved.add(geometry.name)
 
 
 class Color():
@@ -614,22 +641,8 @@ def getVisual(link, node, path, outputDirectory):
                         visual.geometry.mesh.ccw = False
             extension = os.path.splitext(meshfile)[1].lower()
             if extension in ['.dae', '.obj', '.stl']:
-                name = os.path.splitext(os.path.basename(meshfile))[0]
-                if extension in ['.dae', '.obj'] and targetVersion >= 'R2022b':
-                    name += '_visual'
-                if not visual.geometry.cadShape.ccw:
-                    name += '_cw'
-                if not visual.geometry.mesh.ccw:
-                    name += '_cw'
-                if name in Geometry.reference:
-                    visual.geometry = Geometry.reference[name]
-                else:
-                    if extension in ['.dae', '.obj'] and targetVersion >= 'R2022b':
-                        visual.geometry.cadShape.url = '"' + meshfile + '"'
-                    else:
-                        visual.geometry.mesh.url = '"' + meshfile + '"'
-                    visual.geometry.name = name
-                    Geometry.reference[name] = visual.geometry
+                as_cad_shape = extension in ['.dae', '.obj'] and targetVersion >= 'R2022b'
+                visual.geometry = visual.geometry.with_mesh(meshfile, as_cad_shape)
                 link.visual.append(visual)
             else:
                 print('Unsupported format: \"' + extension + '\"')
@@ -687,16 +700,7 @@ def getCollision(link, node, path, outputDirectory):
                 meshfile = meshfile[idx0 + len('package://'):]
 
             if extension in ['.dae', '.obj', '.stl']:
-                name = os.path.splitext(os.path.basename(meshfile))[0]
-                if not collision.geometry.mesh.ccw:
-                    name += '_cw'
-                if name in Geometry.reference:
-                    collision.geometry = Geometry.reference[name]
-                else:
-                    if extension in ['.dae', '.obj', '.stl']:
-                        collision.geometry.mesh.url = '"' + meshfile + '"'
-                    collision.geometry.name = name
-                    Geometry.reference[name] = collision.geometry
+                collision.geometry = collision.geometry.with_mesh(meshfile)
                 link.collision.append(collision)
             else:
                 print('Unsupported mesh format for collision: \"' + extension + '\"')

@@ -260,7 +260,9 @@ PROTO MotomanSia20d [
                                                 }
                                               ]
                                               name "link_t"
-                                              boundingObject USE MOTOMAN_AXIS_T
+                                              boundingObject DEF MOTOMAN_AXIS_T_2 Mesh {
+                                                url "root://tests/sources/motoman/motoman_sia20d_support/meshes/sia20d/collision/MOTOMAN_AXIS_T.stl"
+                                              }
                                               physics Physics {
                                               }
                                             }
@@ -270,7 +272,9 @@ PROTO MotomanSia20d [
                                         boundingObject Pose {
                                           rotation -1.000000 0.000000 0.000000 1.570000
                                           children [
-                                            USE MOTOMAN_AXIS_B
+                                            DEF MOTOMAN_AXIS_B_2 Mesh {
+                                              url "root://tests/sources/motoman/motoman_sia20d_support/meshes/sia20d/collision/MOTOMAN_AXIS_B.stl"
+                                            }
                                           ]
                                         }
                                         physics Physics {
@@ -279,7 +283,9 @@ PROTO MotomanSia20d [
                                     }
                                   ]
                                   name "link_r"
-                                  boundingObject USE MOTOMAN_AXIS_R
+                                  boundingObject DEF MOTOMAN_AXIS_R_2 Mesh {
+                                    url "root://tests/sources/motoman/motoman_sia20d_support/meshes/sia20d/collision/MOTOMAN_AXIS_R.stl"
+                                  }
                                   physics Physics {
                                   }
                                 }
@@ -289,7 +295,9 @@ PROTO MotomanSia20d [
                             boundingObject Pose {
                               rotation 1.000000 0.000050 0.000043 4.711593
                               children [
-                                USE MOTOMAN_AXIS_U
+                                DEF MOTOMAN_AXIS_U_2 Mesh {
+                                  url "root://tests/sources/motoman/motoman_sia20d_support/meshes/sia20d/collision/MOTOMAN_AXIS_U.stl"
+                                }
                               ]
                             }
                             physics Physics {
@@ -298,7 +306,9 @@ PROTO MotomanSia20d [
                         }
                       ]
                       name "link_e"
-                      boundingObject USE MOTOMAN_AXIS_E
+                      boundingObject DEF MOTOMAN_AXIS_E_2 Mesh {
+                        url "root://tests/sources/motoman/motoman_sia20d_support/meshes/sia20d/collision/MOTOMAN_AXIS_E.stl"
+                      }
                       physics Physics {
                       }
                     }
@@ -308,7 +318,9 @@ PROTO MotomanSia20d [
                 boundingObject Pose {
                   rotation -1.000000 -0.000007 -0.000000 1.571593
                   children [
-                    USE MOTOMAN_AXIS_L
+                    DEF MOTOMAN_AXIS_L_2 Mesh {
+                      url "root://tests/sources/motoman/motoman_sia20d_support/meshes/sia20d/collision/MOTOMAN_AXIS_L.stl"
+                    }
                   ]
                 }
                 physics Physics {
@@ -320,7 +332,9 @@ PROTO MotomanSia20d [
           boundingObject Pose {
             rotation -0.000000 0.000000 1.000000 3.141600
             children [
-              USE MOTOMAN_AXIS_S
+              DEF MOTOMAN_AXIS_S_2 Mesh {
+                url "root://tests/sources/motoman/motoman_sia20d_support/meshes/sia20d/collision/MOTOMAN_AXIS_S.stl"
+              }
             ]
           }
           physics Physics {
@@ -329,6 +343,8 @@ PROTO MotomanSia20d [
       }
     ]
     name IS name
-    boundingObject USE MOTOMAN_BASE
+    boundingObject DEF MOTOMAN_BASE_2 Mesh {
+      url "root://tests/sources/motoman/motoman_sia20d_support/meshes/sia20d/collision/MOTOMAN_BASE.stl"
+    }
   }
 }
