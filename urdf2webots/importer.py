@@ -277,18 +277,8 @@ def convertUrdfContent(input, output=None, robotName=None, normal=False, boxColl
             urdf2webots.writeRobot.staticBase = urdf2webots.parserURDF.removeDummyLinksAndStaticBaseFlag(linkList, jointList,
                                                                                                          sensorList, toolSlot)
 
-            # DEF names share one scope in the generated PROTO or Robot node.
-            reservedDefs = {
-                urdf2webots.writeRobot.computeDefName(visual.material.name)
-                for link in linkList for visual in link.visual
-                if visual.material.name is not None and not visual.geometry.cadShape.url
-            }
-            if isProto and linkToDef:
-                reservedDefs.update(link.name for link in linkList if link is not rootLink)
-            if isProto and jointToDef:
-                reservedDefs.update(joint.name for joint in jointList
-                                    if joint.type in ('revolute', 'continuous', 'prismatic'))
-            urdf2webots.parserURDF.Geometry.assign_mesh_names(reservedDefs)
+            urdf2webots.writeRobot.assignMeshNames(urdf2webots.parserURDF.Geometry.reference.values(),
+                                                   linkList, jointList, rootLink)
 
             if isProto:
                 urdf2webots.writeRobot.declaration(protoFile, robotName, initTranslation, initRotation)

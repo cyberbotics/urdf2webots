@@ -347,6 +347,32 @@ def computeDefName(name):
     return defName
 
 
+def assignMeshNames(geometries, linkList, jointList, rootLink):
+    """Keep mesh DEF names distinct from other DEFs in the same scope."""
+    reserved = {
+        computeDefName(visual.material.name)
+        for link in linkList for visual in link.visual
+        if visual.material.name is not None and not visual.geometry.cadShape.url
+    }
+    if linkToDef:
+        reserved.update(link.name for link in linkList if link is not rootLink)
+    if jointToDef:
+        reserved.update(joint.name for joint in jointList if joint.type in ('revolute', 'continuous', 'prismatic'))
+
+    preferred = {computeDefName(geometry.name) for geometry in geometries}
+    used = set(reserved)
+    for geometry in geometries:
+        original = computeDefName(geometry.name)
+        basename = original + '_mesh' if original in reserved else original
+        name = basename
+        index = 2
+        while name in used or (name != original and name in preferred):
+            name = f'{basename}_{index}'
+            index += 1
+        geometry.name = name
+        used.add(name)
+
+
 def URDFVisual(robotFile, visualNode, level, normal=False):
     """Write a Visual."""
     indent = '  '

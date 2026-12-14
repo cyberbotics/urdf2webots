@@ -12,9 +12,6 @@ class TestMeshReferences(unittest.TestCase):
         """Visual and collision meshes keep their own URLs, including repeated references."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for folder, size in (('left', 1), ('right', 2)):
-                (root / folder).mkdir()
-                (root / folder / 'wheel.obj').write_text(f'v 0 0 0\nv {size} 0 0\nv 0 {size} 0\nf 1 2 3\n')
             for kind in ('visual', 'collision'):
                 with self.subTest(kind=kind):
                     parts = ''.join(
@@ -60,6 +57,25 @@ class TestMeshReferences(unittest.TestCase):
         self.assertEqual(appearance_types, ['PBRAppearance'])
         self.assertIn('url "right/wheel.stl"', result)
 
+    def test_mirrored_mesh(self):
+        """Only instances with matching winding share a mesh."""
+        source = """
+        <robot name="wheels">
+          <link name="base">
+            <visual><geometry><mesh filename="wheel.stl"/></geometry></visual>
+            <visual><geometry><mesh filename="wheel.stl" scale="1 -1 1"/></geometry></visual>
+            <visual><geometry><mesh filename="wheel.stl" scale="1 -1 1"/></geometry></visual>
+          </link>
+        </robot>
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'wheels.proto'
+            convertUrdfContent(source, output=str(output), relativePathPrefix=directory)
+            result = output.read_text()
+        self.assertEqual(re.findall(r'geometry DEF (\S+) Mesh', result), ['wheel', 'wheel_cw'])
+        self.assertRegex(result, r'DEF wheel_cw Mesh \{[^}]*ccw FALSE')
+        self.assertEqual(result.count('geometry USE wheel_cw'), 1)
+
     def test_mesh_def_keeps_requested_link_and_joint_names(self):
         """Mesh aliases do not reuse explicit solid or joint DEF names."""
         source = """
@@ -69,15 +85,17 @@ class TestMeshReferences(unittest.TestCase):
             <visual><geometry><mesh filename="right/wheel.stl"/></geometry></visual>
             <collision><geometry><mesh filename="right/wheel.stl"/></geometry></collision>
           </link>
-          <link name="wheel_2"><collision><geometry><box size="1 1 1"/></geometry></collision></link>
-          <joint name="wheel_3" type="continuous"><parent link="base"/><child link="wheel_2"/></joint>
+          <link name="wheel"><collision><geometry><box size="1 1 1"/></geometry></collision></link>
+          <joint name="wheel_mesh_2" type="continuous"><parent link="base"/><child link="wheel"/></joint>
         </robot>
         """
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'wheels.proto'
             convertUrdfContent(source, output=str(output), relativePathPrefix=directory, linkToDef=True, jointToDef=True)
             result = output.read_text()
-        self.assertEqual(re.findall(r'\bDEF wheel_2 (\w+)', result), ['Solid'])
-        self.assertEqual(re.findall(r'\bDEF wheel_3 (\w+)', result), ['HingeJoint'])
+        self.assertEqual(re.findall(r'\bDEF wheel (\w+)', result), ['Solid'])
+        self.assertEqual(re.findall(r'\bDEF wheel_mesh_2 (\w+)', result), ['HingeJoint'])
         right_name = re.search(r'\bDEF (\S+) Mesh \{\s+url "right/wheel.stl"', result).group(1)
+        self.assertIn('DEF wheel_mesh Mesh', result)
+        self.assertEqual(right_name, 'wheel_mesh_3')
         self.assertIn(f'boundingObject USE {right_name}', result)
