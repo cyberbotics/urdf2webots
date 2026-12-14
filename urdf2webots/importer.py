@@ -277,6 +277,9 @@ def convertUrdfContent(input, output=None, robotName=None, normal=False, boxColl
             urdf2webots.writeRobot.staticBase = urdf2webots.parserURDF.removeDummyLinksAndStaticBaseFlag(linkList, jointList,
                                                                                                          sensorList, toolSlot)
 
+            urdf2webots.writeRobot.assignMeshNames(urdf2webots.parserURDF.Geometry.reference.values(),
+                                                   linkList, jointList, rootLink)
+
             if isProto:
                 urdf2webots.writeRobot.declaration(protoFile, robotName, initTranslation, initRotation)
                 urdf2webots.writeRobot.URDFLink(protoFile, rootLink, 1, parentList, childList, linkList, jointList,
